@@ -1,5 +1,5 @@
 import { createConfig, http, injected } from "wagmi";
-import { defineChain } from "viem";
+import { defineChain, fallback } from "viem";
 import { monadTestnet as viemMonadTestnet } from "viem/chains";
 import { MONAD_CHAIN_ID, MONAD_EXPLORER_URL, MONAD_RPC_URL } from "./contracts";
 
@@ -30,7 +30,13 @@ export const wagmiConfig = createConfig({
   chains: [monadTestnet],
   connectors: [injected()],
   transports: {
-    [monadTestnet.id]: http(MONAD_RPC_URL),
+    [monadTestnet.id]: fallback(
+      [
+        http("https://monad-testnet.drpc.org", { retryCount: 2 }),
+        http(MONAD_RPC_URL, { retryCount: 2 }),
+      ],
+      { rank: false }
+    ),
   },
   ssr: true,
 });
