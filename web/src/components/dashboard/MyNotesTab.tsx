@@ -294,7 +294,7 @@ export function MyNotesTab({
                           className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 disabled:opacity-50 cursor-pointer"
                         >
                           <Tag className="h-3.5 w-3.5" />
-                          Listele
+                          Satışa Çıkar
                         </button>
                       </>
                     )}
@@ -311,7 +311,7 @@ export function MyNotesTab({
                         ) : (
                           <X className="h-3.5 w-3.5" />
                         )}
-                        Listelemeyi İptal Et
+                        Satışı İptal Et
                       </button>
                     )}
 
@@ -350,7 +350,7 @@ export function MyNotesTab({
               <div>
                 <h3 className="text-base font-semibold text-white">
                   {modal.type === "endorse" && `Senet #${modal.note.id.toString()} · Ciro Et`}
-                  {modal.type === "list" && `Senet #${modal.note.id.toString()} · Kurum Pazarında Listele`}
+                  {modal.type === "list" && `Senet #${modal.note.id.toString()} · Kurum Pazarında Satışa Çıkar`}
                   {modal.type === "repay" && `Senet #${modal.note.id.toString()} · Borç Ödemesi`}
                 </h3>
                 <p className="mt-0.5 font-mono-num text-xs text-zinc-400">
@@ -450,7 +450,7 @@ export function MyNotesTab({
 
                 {listTxHash && (
                   <div className="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-                    <span>Listeleme Tx: {shortenAddress(listTxHash, 6)}</span>
+                    <span>Satış Tx: {shortenAddress(listTxHash, 6)}</span>
                     <a
                       href={getExplorerTxUrl(listTxHash)}
                       target="_blank"
@@ -470,10 +470,10 @@ export function MyNotesTab({
                   {listSubmitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Listeleniyor...
+                      Satışa çıkarılıyor...
                     </>
                   ) : (
-                    "Kurum Pazarında Listele"
+                    "Kurum Pazarında Satışa Çıkar"
                   )}
                 </button>
               </form>
