@@ -32,8 +32,9 @@ export const wagmiConfig = createConfig({
   transports: {
     [monadTestnet.id]: fallback(
       [
-        http("https://monad-testnet.drpc.org", { retryCount: 2 }),
-        http(MONAD_RPC_URL, { retryCount: 2 }),
+        http("https://monad-testnet.drpc.org", { retryCount: 1 }),
+        http("https://rpc.ankr.com/monad_testnet", { retryCount: 1 }),
+        http(MONAD_RPC_URL, { retryCount: 1 }),
       ],
       { rank: false }
     ),
