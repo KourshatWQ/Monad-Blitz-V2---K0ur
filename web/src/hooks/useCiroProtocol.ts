@@ -399,7 +399,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "issueNote",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [payee, amount, maturity],
         account,
       });
@@ -437,7 +437,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "endorse",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id, to],
         account,
       });
@@ -461,7 +461,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "listForFinancing",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id, askPrice],
         account,
       });
@@ -485,7 +485,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "cancelListing",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id],
         account,
       });
@@ -509,7 +509,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "buyNote",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id],
         account,
       });
@@ -533,7 +533,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "repay",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id],
         account,
       });
@@ -561,7 +561,7 @@ export function useCiroProtocol() {
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
         functionName: "claimDefault",
-        gas: 300_000n,
+        gas: 2_000_000n,
         args: [id],
         account,
       });
