@@ -23,7 +23,6 @@ const MATURITY_OPTIONS = [
 ] as const;
 
 const AMOUNT_PRESETS = ["25000", "50000", "100000", "250000"];
-const SAMPLE_PAYEE = "0x22C8F104D9A6732B51E490C38B127D650E4441E7";
 
 export function IssueNoteTab({
   activeAddress,
@@ -101,13 +100,6 @@ export function IssueNoteTab({
             <label htmlFor="payee" className="text-xs font-medium text-zinc-300">
               Lehtar Adresi (Alacaklı)
             </label>
-            <button
-              type="button"
-              onClick={() => setPayee(SAMPLE_PAYEE)}
-              className="text-[11px] font-medium text-emerald-400 hover:text-emerald-300 cursor-pointer"
-            >
-              Örnek adres doldur
-            </button>
           </div>
           <input
             id="payee"

@@ -373,13 +373,6 @@ export function MyNotesTab({
                     <label className="text-xs font-medium text-zinc-300">
                       Ciro Edilecek Yeni Sahip Adresi
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => setEndorseTo("0x55F2C542A6D5139E86B743F61E058A934C7731D8")}
-                      className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
-                    >
-                      Örnek adres doldur
-                    </button>
                   </div>
                   <input
                     type="text"

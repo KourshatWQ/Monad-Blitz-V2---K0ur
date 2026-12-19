@@ -1,14 +1,18 @@
 import type { Address } from "viem";
 
 /**
- * Kontrat adresleri — Kontrat ekibi dağıtımı tamamladığında bu adresleri doldurun
- * (veya web/.env.local içinde NEXT_PUBLIC_CIRO_PROTOCOL_ADDRESS / NEXT_PUBLIC_MOCK_USDC_ADDRESS tanımlayın).
+ * Kontrat adresleri — varsayılan olarak Monad testnet'e deploy edilmiş adresler
+ * (kaynak: contracts/deployments/monad-testnet.json). İstenirse web/.env.local içinde
+ * NEXT_PUBLIC_CIRO_PROTOCOL_ADDRESS / NEXT_PUBLIC_MOCK_USDC_ADDRESS ile ezilebilir.
  */
+const DEPLOYED_CIRO_PROTOCOL: Address = "0xFA785B40378060b5fb4EF0C464ae7583e2D66635";
+const DEPLOYED_MOCK_USDC: Address = "0x3ed70B53Ab4725ce8d6b0a3458bbD0662105536c";
+
 export const CIRO_PROTOCOL_ADDRESS: Address | "" =
-  (process.env.NEXT_PUBLIC_CIRO_PROTOCOL_ADDRESS as Address | undefined) || "";
+  (process.env.NEXT_PUBLIC_CIRO_PROTOCOL_ADDRESS as Address | undefined) || DEPLOYED_CIRO_PROTOCOL;
 
 export const MOCK_USDC_ADDRESS: Address | "" =
-  (process.env.NEXT_PUBLIC_MOCK_USDC_ADDRESS as Address | undefined) || "";
+  (process.env.NEXT_PUBLIC_MOCK_USDC_ADDRESS as Address | undefined) || DEPLOYED_MOCK_USDC;
 
 /**
  * Mock Mod: Kontratlar hazır olana kadar NEXT_PUBLIC_USE_MOCK=true ise

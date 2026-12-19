@@ -83,6 +83,15 @@ export default function AppDashboardPage() {
       : 100;
 
   const listedCount = protocol.notes.filter((n) => n.status === NoteStatus.Listed).length;
+  // Zincirde vadesi geçmiş ve henüz kapanmamış gerçek bir senet varsa (en yenisi) ona link verilir; yoksa buton gizlenir.
+  const nowSec = BigInt(Math.floor(Date.now() / 1000));
+  const overdueNote = protocol.notes
+    .filter(
+      (n) =>
+        n.maturity < nowSec &&
+        (n.status === NoteStatus.Active || n.status === NoteStatus.Listed || n.status === NoteStatus.Financed)
+    )
+    .sort((a, b) => (b.id > a.id ? 1 : -1))[0];
   const actionsDisabled =
     !protocol.isMock && (!protocol.isWalletConnected || protocol.isWrongChain || !protocol.isConfigured);
 
@@ -107,7 +116,7 @@ export default function AppDashboardPage() {
               className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#0F131A] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:text-white cursor-pointer"
             >
               <Building2 className="h-3.5 w-3.5 text-emerald-400" />
-              Mock Rol: {protocol.isFinancier ? "Onaylı Kurum" : "Esnaf / Kullanıcı"}
+              Simülasyon Rolü: {protocol.isFinancier ? "Onaylı Kurum" : "Esnaf / Kullanıcı"}
             </button>
           )}
           {!protocol.isMock && (
@@ -121,12 +130,14 @@ export default function AppDashboardPage() {
               Yenile
             </button>
           )}
-          <Link
-            href="/note/1"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
-          >
-            Vadesi Geçmiş Örnek (#1)
-          </Link>
+          {overdueNote && (
+            <Link
+              href={`/note/${overdueNote.id.toString()}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              Vadesi Geçmiş Senet (#{overdueNote.id.toString()})
+            </Link>
+          )}
         </div>
       </div>
 
@@ -179,11 +190,8 @@ export default function AppDashboardPage() {
 
       {!protocol.isMock && !protocol.isConfigured && (
         <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
-          Kontrat adresleri henüz girilmemiş. Canlı ağda çalışmak için{" "}
-          <code className="font-mono-num">web/src/config/contracts.ts</code> dosyasındaki{" "}
-          <code className="font-mono-num">CIRO_PROTOCOL_ADDRESS</code> ve{" "}
-          <code className="font-mono-num">MOCK_USDC_ADDRESS</code> alanlarını doldurun veya test
-          için <code className="font-mono-num">NEXT_PUBLIC_USE_MOCK=true</code> kullanın.
+          Kontrat adresleri geçersiz. <code className="font-mono-num">web/src/config/contracts.ts</code>{" "}
+          dosyasındaki adresleri kontrol edin.
         </div>
       )}
 

@@ -9,6 +9,7 @@ import { MONAD_CHAIN_ID, MONAD_EXPLORER_URL, MONAD_RPC_URL, USE_MOCK } from "@/c
 import { shortenAddress } from "@/lib/format";
 import { translateContractError } from "@/lib/errors";
 import { MOCK_DEMO_ACCOUNT } from "@/context/MockProtocolContext";
+import { useLatestNoteId } from "@/hooks/useLatestNoteId";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -18,6 +19,7 @@ export function Navbar() {
   const { disconnect } = useDisconnect();
   const { switchChainAsync, isPending: isSwitching } = useSwitchChain();
 
+  const latestNoteId = useLatestNoteId();
   const [copied, setCopied] = useState(false);
   const [walletError, setWalletError] = useState<string | null>(null);
 
@@ -83,10 +85,13 @@ export function Navbar() {
     }
   };
 
+  // Son senet linki yalnızca zincirde gerçek bir senet varsa gösterilir.
   const navLinks = [
     { href: "/", label: "Genel Bakış" },
     { href: "/app", label: "Panel" },
-    { href: "/note/1", label: "Örnek Senet #1" },
+    ...(latestNoteId !== null
+      ? [{ href: `/note/${latestNoteId.toString()}`, label: `Son Senet #${latestNoteId.toString()}` }]
+      : []),
   ];
 
   return (
@@ -134,7 +139,7 @@ export function Navbar() {
           {USE_MOCK && (
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Demo / Mock Mod
+              Simülasyon Modu
             </span>
           )}
 

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { LatestNoteLink } from "@/components/LatestNoteLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -108,12 +109,9 @@ export default function LandingPage() {
               Uygulamaya Gir
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/note/1"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0F131A] px-5 py-3.5 text-sm font-medium text-zinc-200 transition hover:border-white/[0.22] hover:bg-[#141A24]"
-            >
-              Örnek Ciro Zincirini İncele
-            </Link>
+            <LatestNoteLink className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0F131A] px-5 py-3.5 text-sm font-medium text-zinc-200 transition hover:border-white/[0.22] hover:bg-[#141A24]"
+              label="Son Senedin Ciro Zincirini İncele (#{id})"
+            />
           </div>
         </div>
 
@@ -128,12 +126,10 @@ export default function LandingPage() {
                 Borçlu ödemezse kontrat zincirde sondan başa ilerleyerek teminatlardan otomatik tahsilat yapar.
               </p>
             </div>
-            <Link
-              href="/note/1"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
-            >
-              Canlı Demoyu Gör (#1) <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <LatestNoteLink className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+              label="Zincirdeki Son Senedi Gör (#{id}) "
+              icon={<ArrowRight className="h-3.5 w-3.5" />}
+            />
           </div>
 
           <div className="mt-6 overflow-x-auto pb-2">

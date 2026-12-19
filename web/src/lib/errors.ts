@@ -126,7 +126,7 @@ export function translateContractError(err: unknown): string {
   }
 
   if (lower.includes("not configured") || lower.includes("kontrat adresi")) {
-    return "Kontrat adresleri henüz tanımlanmamış. Lütfen web/src/config/contracts.ts dosyasını güncelleyin veya Mock Mod'u kullanın.";
+    return "Kontrat adresleri henüz tanımlanmamış. Lütfen web/src/config/contracts.ts dosyasındaki adresleri kontrol edin.";
   }
 
   if (raw.length > 0 && raw.length < 180) {
