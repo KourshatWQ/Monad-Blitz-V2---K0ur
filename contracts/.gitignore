@@ -1,0 +1,13 @@
+# Gizli anahtarlar - ASLA commit etme
+.env
+.env.*
+!.env.example
+
+# Foundry çıktıları
+out/
+cache/
+broadcast/*/31337/
+broadcast/**/dry-run/
+
+# Kütüphaneler (forge install ile kurulur, bkz. README)
+lib/
