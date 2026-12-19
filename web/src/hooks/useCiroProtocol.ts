@@ -395,6 +395,19 @@ export function useCiroProtocol() {
         return res;
       }
       const { walletClient: wc, publicClient: pc, ciroAddr, account } = ensureLiveReady();
+      // Senet ücreti (issueFee) kontrat tarafından mUSDC olarak çekiliyor; önce onay vermek gerekir.
+      const approveHash = await wc.writeContract({
+        address: MOCK_USDC_ADDRESS as Address,
+        abi: MOCK_USDC_ABI,
+        functionName: "approve",
+        gas: 300_000n,
+        args: [ciroAddr, 1_000_000n * 1_000_000n],
+        account,
+      });
+      const approveReceipt = await pc.waitForTransactionReceipt({ hash: approveHash });
+      if (approveReceipt.status !== "success") {
+        throw new Error("Ücret onayı zincirde başarısız oldu.");
+      }
       const hash = await wc.writeContract({
         address: ciroAddr,
         abi: CIRO_PROTOCOL_ABI,
@@ -404,6 +417,9 @@ export function useCiroProtocol() {
         account,
       });
       const receipt = await pc.waitForTransactionReceipt({ hash });
+      if (receipt.status !== "success") {
+        throw new Error("Senet işlemi zincirde başarısız oldu (execution reverted).");
+      }
       let noteId: bigint | undefined;
       try {
         const parsed = parseEventLogs({
