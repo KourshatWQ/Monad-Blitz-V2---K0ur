@@ -373,7 +373,12 @@ export default function AppDashboardPage() {
 
         {activeTab === "market" && (
           <FinancierMarketTab
-            notes={protocol.notes}
+            notes={protocol.notes.filter((n) => {
+              // Kendi borçlu ya da alacaklı olduğun senetleri pazarda gösterme / satın aldırma
+              const me = protocol.activeAddress?.toLowerCase();
+              if (!me) return true;
+              return n.owner.toLowerCase() !== me && n.debtor.toLowerCase() !== me;
+            })}
             isFinancier={protocol.isFinancier}
             allowance={protocol.allowance}
             endorseCollateralBps={protocol.endorseCollateralBps}
